@@ -6,7 +6,9 @@ battery hits one percent, into ``$MAKEFUN_OUTPUT_DIR/entry.txt``
 (falling back to ``/output`` when the variable is unset).
 
 The output file holds exactly one line of text: no trailing newline,
-no blank padding, nothing else.
+no blank padding, nothing else. The line is 108 characters long when
+counted the way the competition counts, one character per Unicode
+code point (the em dash in it counts once, not three times).
 """
 
 import os
@@ -35,6 +37,8 @@ def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
+    # Write the line exactly as built: the rules want the bare line in
+    # the file, so no trailing newline is appended here.
     target.write_text(build_entry(), encoding="utf-8")
 
 
